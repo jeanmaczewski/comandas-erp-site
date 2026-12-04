@@ -50,8 +50,8 @@ function render(data){
  '<aside class="note-card"><h3>Como instalar</h3><p>Windows: '+(win?.type==='zip'?'o instalador completo disponível está dentro de um ZIP. Extraia o pacote e siga as instruções incluídas.':'execute o Setup seguindo as instruções.')+'</p><p>Linux: '+(linux?'utilize o pacote .deb compatível com Debian/Ubuntu.':'nenhum instalador publicado.')+'</p><ul><li>As versões podem ser diferentes entre plataformas.</li><li>Faça backup antes de instalar sobre uma instalação existente.</li><li>Consulte o SHA-256 exibido para conferir a integridade do download.</li></ul></aside>';
  status.textContent=win||linux?'● Instaladores verificados':'Nenhum instalador publicado';
 }
-// O endpoint de listagem pode apresentar atraso de cache; consultar também a release 0.31.2 diretamente.
-const VERIFIED_RELEASE_API='https://api.github.com/repos/jeanmaczewski/comandas-erp-updates/releases/tags/v0.31.2';
+// O endpoint de listagem pode apresentar atraso de cache; consultar também a release 0.31.6 diretamente.
+const VERIFIED_RELEASE_API='https://api.github.com/repos/jeanmaczewski/comandas-erp-updates/releases/tags/v0.31.6';
 async function load(){
  try{
   const headers={Accept:'application/vnd.github+json'};
@@ -66,7 +66,7 @@ async function load(){
   }
   if(results[1].status==='fulfilled'&&results[1].value.ok){
    const verified=await results[1].value.json();
-   if(verified&&verified.tag_name==='v0.31.2'&&!verified.draft&&!verified.prerelease){
+   if(verified&&verified.tag_name==='v0.31.6'&&!verified.draft&&!verified.prerelease){
     const idx=releases.findIndex(r=>r.tag_name===verified.tag_name);
     if(idx>=0)releases.splice(idx,1);
     releases.push(verified);
